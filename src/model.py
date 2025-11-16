@@ -17,7 +17,7 @@ def train_model(train_loader, test_loader, num_epochs=10):
             loss.backward()
             optimizer.step()
             counter += 1
-            if counter % 10 == 0:
+            if counter % 50 == 0:
                 print(f'Epoch [{epoch+1}/{num_epochs}], Data [{counter}], Loss: {loss.item():.4f}')
 
         model.eval()
@@ -33,7 +33,20 @@ def train_model(train_loader, test_loader, num_epochs=10):
 
         val_accuracy = correct / total
         print(f'Validation Loss: {val_loss/len(test_loader):.4f}, Accuracy: {val_accuracy:.4f}')
+    eval_accuracy = evaluate_model(model, test_loader)
+    print(f'Final Evaluation Accuracy: {eval_accuracy:.4f}')
 
+
+def evaluate_model(model, test_loader):
+    model.eval()
+    correct, total = 0, 0
+    with torch.no_grad():
+        for img, labels in test_loader:
+            out = model(img)
+            _, predicted = torch.max(out, 1)
+            total += labels.size(0)
+            correct += (predicted == labels).sum().item()
+    return correct / total
 
 class imageCNN(nn.Module):
     def __init__(self, num_classes):
