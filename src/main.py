@@ -1,8 +1,7 @@
-
+from preprocess import prepare_data
 
 def main():
-    
-    
+    train, test, classes = prepare_data()
     
     pass
 

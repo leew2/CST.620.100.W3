@@ -1,3 +1,4 @@
+import torch
 import torchvision.datasets as datasets
 import torchvision.transforms as transforms
 import matplotlib.pyplot as plt
@@ -15,6 +16,10 @@ def prepare_data():
     train = filter_data(data=train, classes=classes)
     test = filter_data(data=test, classes=classes)
     
+    # added for this assignment -------------------------------
+    train = torch.utils.data.DataLoader(train, batch_size=32, shuffle=True)
+    test = torch.utils.data.DataLoader(test, batch_size=32, shuffle=False)
+
     #show_example(train)
 
     return train, test, classes
