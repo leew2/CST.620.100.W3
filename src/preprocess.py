@@ -1,0 +1,34 @@
+import torchvision.datasets as datasets
+import torchvision.transforms as transforms
+import matplotlib.pyplot as plt
+
+# Data Prep ----------------------------------------------------------------------------------------
+def prepare_data():
+    transform = transforms.Compose([
+        transforms.ToTensor(),
+        transforms.Normalize((0.5), (0.5))
+    ])
+    train = datasets.CIFAR10(root="./data", train=True, download=True, transform=transform)
+    test = datasets.CIFAR10(root="./data", train=False, download=True, transform=transform)
+    
+    classes = [0,1,2]
+    train = filter_data(data=train, classes=classes)
+    test = filter_data(data=test, classes=classes)
+    
+    #show_example(train)
+
+    return train, test, classes
+
+def show_example(dataset):
+    plt.imshow(dataset.data[0])
+    plt.title(f"Sample Image - Class:{dataset.targets[0]}")
+    plt.axis("off")
+    plt.show()
+
+def filter_data(data, classes):
+    data.data = data.data[[i for i in range(len(data.targets)) if data.targets[i] in classes]]
+    data.targets = [data.targets[i] for i in range(len(data.targets)) if data.targets[i] in classes]
+    return data
+# End of Data Prep -------------------------------------------------------------------------------------------------
+
+
